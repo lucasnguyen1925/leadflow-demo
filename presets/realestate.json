@@ -1,0 +1,94 @@
+{
+  "slug": "realestate",
+  "market": "EN",
+  "brandName": "Mercer & Hayes Realty",
+  "tagline": "Private residential advisory across Austin and Westlake. Schedule a private showing or request an off-market valuation.",
+  "industry": "Residential Real Estate",
+  "primaryColor": "#1E3A5F",
+  "accentColor": "#9A6B2F",
+  "bookingLink": "https://cal.com/mercer-hayes/private-tour",
+  "ownerAlertChannel": "Slack · #austin-brokerage-leads",
+  "crmTarget": "Follow Up Boss + Google Sheets",
+  "responseSlaSeconds": 4,
+  "formFields": [
+    {
+      "name": "fullName",
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Hannah Lindqvist"
+    },
+    {
+      "name": "email",
+      "label": "Email address",
+      "type": "email",
+      "required": true,
+      "placeholder": "hannah.lindqvist@domain.com"
+    },
+    {
+      "name": "phone",
+      "label": "Phone number",
+      "type": "tel",
+      "required": true,
+      "placeholder": "+1 (512) 555-0172"
+    },
+    {
+      "name": "serviceNeeded",
+      "label": "Advisory service",
+      "type": "select",
+      "required": true,
+      "options": [
+        "Private Buyer Showing",
+        "Home Seller Valuation",
+        "Relocation Advisory",
+        "Investment Property Search",
+        "Off-Market Pocket Listing"
+      ]
+    },
+    {
+      "name": "sourceChannel",
+      "label": "Inquiry channel",
+      "type": "select",
+      "required": false,
+      "options": [
+        "Website Form",
+        "Zillow Referral",
+        "Open House",
+        "Direct Referral"
+      ]
+    },
+    {
+      "name": "message",
+      "label": "Property criteria & timeline",
+      "type": "textarea",
+      "required": false,
+      "placeholder": "Neighborhoods, budget range, financing status, and desired tour dates..."
+    }
+  ],
+  "sampleLeads": [
+    {
+      "fullName": "Hannah Lindqvist",
+      "email": "hannah.lindqvist@veridian.io",
+      "phone": "+1 512 555 0172",
+      "serviceNeeded": "Private Buyer Showing",
+      "message": "Pre-approved up to $1.45M with cash-backed offer ready. Flying into Austin this Saturday and want to schedule private showings for 4-bed homes in Westlake immediately.",
+      "sourceChannel": "Website Form"
+    },
+    {
+      "fullName": "Trevor Kowalski",
+      "email": "trevor.k@centraltx.net",
+      "phone": "+1 512 555 0139",
+      "serviceNeeded": "Home Seller Valuation",
+      "message": "Curious what our 3-bed bungalow in Zilker might list for this autumn. Looking for a ballpark comparative market quote before deciding.",
+      "sourceChannel": "Zillow Referral"
+    },
+    {
+      "fullName": "Hannah Lindqvist",
+      "email": "hannah.lindqvist@veridian.io",
+      "phone": "+1 (512) 555-0172",
+      "serviceNeeded": "Private Buyer Showing",
+      "message": "Quick update: our flight lands Friday evening so Saturday 10:00 AM works best for the Westlake showing schedule.",
+      "sourceChannel": "Direct Referral"
+    }
+  ]
+}

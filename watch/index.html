@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LeadFlow — Product Walkthrough</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318181B'/%3E%3Cpath d='M10 9v14h12' stroke='%23FAF9F6' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --paper: #F2F0EA;
+      --surface: #FFFFFF;
+      --ink: #18181B;
+      --muted: #52525B;
+      --line: #E4E4E7;
+      --brand: #1B4332;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 26px 20px 52px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: var(--brand);
+      color: #FAF9F6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(24px, 3.2vw, 32px);
+      line-height: 1.1;
+    }
+    .sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .topbar-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 5px 10px;
+      white-space: nowrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: #FFFFFF;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn-outline:hover {
+      border-color: #D4D4D8;
+      background: #FAF9F6;
+    }
+    .player-shell {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .player-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .mode-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 6px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      gap: 3px;
+    }
+    .mode-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .mode-tab:hover {
+      color: var(--ink);
+    }
+    .mode-tab.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .mode-hint {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #EAE6DC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-wrap video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+    .video-wrap.is-vertical {
+      aspect-ratio: auto;
+      padding: 18px 16px;
+      background: #EAE6DC;
+    }
+    .video-wrap.is-vertical video {
+      width: auto;
+      max-width: 100%;
+      height: min(68vh, 620px);
+      aspect-ratio: 9 / 16;
+      border-radius: 10px;
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      background: #F5F3EC;
+      box-shadow: 0 10px 24px rgba(24, 24, 27, 0.12);
+    }
+    .player-cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+    .player-cta-note {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .player-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chapters {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .chapter {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .chapter:hover {
+      border-color: var(--brand);
+      background: #FAF9F6;
+    }
+    .chapter.is-active {
+      border-color: var(--brand);
+    }
+    .chapter-time {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--brand);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .chapter-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .chapter-desc {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .setup-footer {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+    }
+    .setup-footer-copy {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .setup-footer-copy strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    @media (max-width: 860px) {
+      .chapters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 18px 14px 40px; }
+      .player-mode-bar { padding: 10px 12px; }
+      .mode-switch { width: 100%; }
+      .mode-tab { flex: 1; text-align: center; font-size: 12px; padding: 7px 8px; }
+      .mode-hint { display: none; }
+      .video-wrap.is-vertical video { height: min(66vh, 520px); }
+      .player-cta-actions { width: 100%; }
+      .player-cta-actions .btn { flex: 1; }
+      .chapters { grid-template-columns: 1fr; }
+      .setup-footer { padding: 14px 16px; }
+      .setup-footer .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand-row">
+        <span class="monogram" id="w-mono">L</span>
+        <div>
+          <h1 id="w-title">LeadFlow — Product Walkthrough</h1>
+          <p class="sub" id="w-sub">Lead Intake → AI Qualification → Deduplication → Google Sheets Sync &amp; Instant Alerts</p>
+        </div>
+      </div>
+      <span class="topbar-pill">48h Handover · $0/mo SaaS</span>
+    </header>
+
+    <div class="player-shell" id="w-shell">
+      <div class="player-mode-bar">
+        <div class="mode-switch" role="tablist" aria-label="Video format selector">
+          <button
+            type="button"
+            class="mode-tab is-active"
+            id="btn-mode-50s"
+            role="tab"
+            aria-selected="true"
+          >
+            50s Full Walkthrough (Sound)
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            id="btn-mode-15s"
+            role="tab"
+            aria-selected="false"
+          >
+            15s Visual Preview
+          </button>
+        </div>
+        <span class="mode-hint" id="w-mode-hint">16:9 Narrated Walkthrough</span>
+      </div>
+
+      <div class="video-wrap" id="w-video-wrap">
+        <video id="w-video" controls playsinline preload="metadata" poster="../videos/poster-en.jpg" src="../videos/leadflow-en-60s.mp4"></video>
+      </div>
+
+      <div class="player-cta-bar" id="w-cta-bar">
+        <p class="player-cta-note" id="w-cta-note">
+          50-second narrated product walkthrough · Tap play with sound, or test a sample inquiry live.
+        </p>
+        <div class="player-cta-actions">
+          <a class="btn btn-outline" id="w-launch-sheet" href="https://docs.google.com/spreadsheets/d/1FsbrcGyClGGjwhWQB75bDYQKETOKX4slitzTnlZd6A8/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Sample 27-Col Sheet</a>
+          <a class="btn" id="w-launch-btn" href="../?view=client">Open Interactive Demo →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters" id="w-chapters"></div>
+
+    <footer class="setup-footer" aria-label="48-hour setup details">
+      <p class="setup-footer-copy">
+        Fixed one-time setup: <strong>$150–$350</strong> · 48h handover · $0/mo SaaS · Async setup (no calls required)
+      </p>
+      <a
+        class="btn"
+        id="w-request-setup"
+        href="mailto:lucasnguyen1925@gmail.com?subject=LeadFlow%2048h%20Setup"
+      >
+        Request 48h Setup
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    const TARGET_PROFILES = {
+      "uk-clinic": { brand: "UK Private Medical Clinic", color: "1B4332", sub: "Private GP Inquiry → AI Triage → Deduplication → Google Sheets, Calendar & Instant Alerts" },
+      "steek-lab": { brand: "Steek Lab", color: "0F4C5C", sub: "Clinic Inquiry → AI Priority Triage → Deduplication → Google Sheets Sync & <5s Booking Reply" },
+      "automatch": { brand: "AutoMatch SMB Demo", color: "1D3557", sub: "US SMB Inquiry → AI Qualification → Deduplication → Google Sheets Sync & Instant Owner Alert" },
+      "austin-dental": { brand: "Austin Dental Spa", color: "1B4332", sub: "Cosmetic Dental Inquiry → Priority Triage → Deduplication → Sheets Sync & <5s Consult Link" },
+      "austin-implant": { brand: "Austin Cosmetic & Implant Dentistry", color: "1E3A5F", sub: "Implant Inquiry → Priority Routing → Deduplication → Sheets Sync & <5s Booking Confirmation" },
+      "boutique-re": { brand: "The Boutique Real Estate", color: "1E3A5F", sub: "Buyer & Seller Inquiry → Urgency Scoring → Deduplication → Sheets Sync & Showing Link" },
+      "florence-re": { brand: "Florence Realty Co.", color: "273B47", sub: "Denver Brokerage Inquiry → Priority Triage → Deduplication → Sheets Sync & Agent Alerts" }
+    };
+
+    const DEFAULT_SHEET = "https://docs.google.com/spreadsheets/d/1FsbrcGyClGGjwhWQB75bDYQKETOKX4slitzTnlZd6A8/edit?usp=sharing";
+    const params = new URLSearchParams(window.location.search);
+    const targetKey = (params.get("t") || params.get("target") || "").trim().toLowerCase();
+    const profile = TARGET_PROFILES[targetKey] || null;
+
+    const brand = (params.get("brand") || (profile && profile.brand) || "").trim();
+    const rawColor = (params.get("color") || (profile && profile.color) || "").trim().replace(/^#+/, "");
+    if (/^[0-9A-Fa-f]{6}$/.test(rawColor)) {
+      document.documentElement.style.setProperty("--brand", "#" + rawColor.toUpperCase());
+    }
+
+    const displayBrand = brand || "LeadFlow";
+    document.getElementById("w-mono").textContent = displayBrand.charAt(0).toUpperCase();
+    document.getElementById("w-title").textContent = displayBrand + " — Product Walkthrough";
+    document.title = document.getElementById("w-title").textContent;
+
+    if (profile && profile.sub) {
+      document.getElementById("w-sub").textContent = profile.sub;
+    }
+
+    const sandboxParams = new URLSearchParams(params);
+    sandboxParams.delete("v");
+    sandboxParams.delete("lang");
+    if (!targetKey && !sandboxParams.has("view")) {
+      sandboxParams.set("view", "client");
+    }
+    const qs = sandboxParams.toString();
+    const sandboxHref = qs ? "../?" + qs : "../?view=client";
+
+    document.getElementById("w-launch-btn").href = sandboxHref;
+    const setupSubject = brand ? "LeadFlow 48h Setup — " + brand : "LeadFlow 48h Setup";
+    document.getElementById("w-request-setup").href =
+      "mailto:lucasnguyen1925@gmail.com?subject=" + encodeURIComponent(setupSubject);
+
+    const sheetParam = (params.get("sheet") || params.get("sheetUrl") || "").trim();
+    const effectiveSheet = /^https?:\/\//i.test(sheetParam) ? sheetParam : DEFAULT_SHEET;
+    document.getElementById("w-launch-sheet").href = effectiveSheet;
+
+    const videoWrap = document.getElementById("w-video-wrap");
+    const videoEl = document.getElementById("w-video");
+    const ctaNoteEl = document.getElementById("w-cta-note");
+    const modeHintEl = document.getElementById("w-mode-hint");
+    const btnMode50s = document.getElementById("btn-mode-50s");
+    const btnMode15s = document.getElementById("btn-mode-15s");
+    const chaptersWrap = document.getElementById("w-chapters");
+
+    let activeMode = "50s";
+
+    function setVideoMode(mode, { autoplay = false } = {}) {
+      activeMode = mode === "15s" ? "15s" : "50s";
+      const is15s = activeMode === "15s";
+
+      btnMode50s.classList.toggle("is-active", !is15s);
+      btnMode50s.setAttribute("aria-selected", !is15s ? "true" : "false");
+      btnMode15s.classList.toggle("is-active", is15s);
+      btnMode15s.setAttribute("aria-selected", is15s ? "true" : "false");
+
+      videoWrap.classList.toggle("is-vertical", is15s);
+      chaptersWrap.hidden = is15s;
+
+      videoEl.pause();
+      if (is15s) {
+        videoEl.removeAttribute("poster");
+        videoEl.loop = true;
+        videoEl.src = "../videos/leadflow-kinetic-15s.mp4";
+        modeHintEl.textContent = "9:16 Silent-Friendly Motion Preview";
+        ctaNoteEl.textContent =
+          "15-second kinetic UI preview · Watch the live intake flow, or test the interactive demo for " + displayBrand + ".";
+      } else {
+        videoEl.setAttribute("poster", "../videos/poster-en.jpg");
+        videoEl.loop = false;
+        videoEl.src = "../videos/leadflow-en-60s.mp4";
+        modeHintEl.textContent = "16:9 Narrated Walkthrough";
+        ctaNoteEl.textContent =
+          "50-second narrated product walkthrough · Tap play with sound, or test the interactive demo for " + displayBrand + ".";
+      }
+      videoEl.load();
+      if (autoplay) {
+        videoEl.play().catch(() => {});
+      }
+    }
+
+    btnMode50s.addEventListener("click", () => {
+      if (activeMode !== "50s") setVideoMode("50s", { autoplay: true });
+    });
+    btnMode15s.addEventListener("click", () => {
+      if (activeMode !== "15s") setVideoMode("15s", { autoplay: true });
+    });
+
+    const chapters = [
+      { sec: 0, t: "0:00 · The 5-Min Gap", title: "After-Hours Drop-Off", desc: "Real clinic inbox at 21:42 — why slow replies lose bookings." },
+      { sec: 8.4, t: "0:08 · Sub-5s Triage", title: "Branded Form & Scoring", desc: "Urgent inquiry scored Hot (98/100) and routed in 181ms." },
+      { sec: 20.15, t: "0:20 · Deduplication", title: "Duplicate Merge (#2)", desc: "Reformatted phone/email merged cleanly into one record." },
+      { sec: 28.65, t: "0:29 · Sheet & Handover", title: "27-Col Sheet & 48h Kit", desc: "Google Sheets, Gmail reply, Code.gs, n8n & $0/mo ownership." }
+    ];
+
+    const chapterButtons = [];
+    chapters.forEach((c, idx) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "chapter" + (idx === 0 ? " is-active" : "");
+      card.innerHTML =
+        '<span class="chapter-time">' + c.t + "</span>" +
+        '<span class="chapter-title">' + c.title + "</span>" +
+        '<span class="chapter-desc">' + c.desc + "</span>";
+      card.addEventListener("click", () => {
+        if (activeMode !== "50s") {
+          setVideoMode("50s");
+        }
+        if (videoEl) {
+          videoEl.currentTime = c.sec;
+          videoEl.play().catch(() => {});
+          chapterButtons.forEach((b, j) => b.classList.toggle("is-active", j === idx));
+        }
+      });
+      chapterButtons.push(card);
+      chaptersWrap.appendChild(card);
+    });
+
+    if (videoEl) {
+      videoEl.addEventListener("timeupdate", () => {
+        if (activeMode !== "50s") return;
+        const cur = videoEl.currentTime;
+        let activeIdx = 0;
+        for (let i = 0; i < chapters.length; i += 1) {
+          if (cur >= chapters[i].sec - 0.2) activeIdx = i;
+        }
+        chapterButtons.forEach((b, j) => b.classList.toggle("is-active", j === activeIdx));
+      });
+    }
+
+    // Set initial copy cleanly
+    ctaNoteEl.textContent =
+      "50-second narrated product walkthrough · Tap play with sound, or test the interactive demo for " + displayBrand + ".";
+  </script>
+</body>
+</html>

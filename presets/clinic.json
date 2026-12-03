@@ -1,0 +1,94 @@
+{
+  "slug": "clinic",
+  "market": "EN",
+  "brandName": "Harborview Dental Studio",
+  "tagline": "Restorative, orthodontic, and preventive care in San Francisco. Submit your inquiry for instant scheduling confirmation.",
+  "industry": "Dental & Medical Clinic",
+  "primaryColor": "#1B4332",
+  "accentColor": "#B45309",
+  "bookingLink": "https://cal.com/harborview-dental/consultation",
+  "ownerAlertChannel": "Telegram · @harborview_frontdesk",
+  "crmTarget": "Google Sheets + Calendar",
+  "responseSlaSeconds": 4,
+  "formFields": [
+    {
+      "name": "fullName",
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Claire Bennett"
+    },
+    {
+      "name": "email",
+      "label": "Email address",
+      "type": "email",
+      "required": true,
+      "placeholder": "claire.bennett@example.com"
+    },
+    {
+      "name": "phone",
+      "label": "Mobile number",
+      "type": "tel",
+      "required": true,
+      "placeholder": "+1 (415) 555-0148"
+    },
+    {
+      "name": "serviceNeeded",
+      "label": "Treatment of interest",
+      "type": "select",
+      "required": true,
+      "options": [
+        "Invisalign Consultation",
+        "Porcelain Veneers",
+        "Emergency Tooth Pain",
+        "Dental Implant Assessment",
+        "Routine Cleaning & Exam"
+      ]
+    },
+    {
+      "name": "sourceChannel",
+      "label": "How did you find us",
+      "type": "select",
+      "required": false,
+      "options": [
+        "Website Form",
+        "Google Maps",
+        "Patient Referral",
+        "Instagram"
+      ]
+    },
+    {
+      "name": "message",
+      "label": "Clinical notes & preferred times",
+      "type": "textarea",
+      "required": false,
+      "placeholder": "Share symptoms, insurance provider, or preferred appointment windows..."
+    }
+  ],
+  "sampleLeads": [
+    {
+      "fullName": "Claire Bennett",
+      "email": "claire.bennett@oakridge.co",
+      "phone": "+1 415 555 0148",
+      "serviceNeeded": "Invisalign Consultation",
+      "message": "Looking to book an Invisalign 3D scan this Thursday or Friday morning. Ready to start treatment this month and have Delta Dental PPO.",
+      "sourceChannel": "Website Form"
+    },
+    {
+      "fullName": "David Morales",
+      "email": "d.morales@pacificmail.org",
+      "phone": "+1 415 555 0193",
+      "serviceNeeded": "Porcelain Veneers",
+      "message": "Could you share approximate pricing and financing options for 6 upper porcelain veneers? Planning ahead for later this summer.",
+      "sourceChannel": "Google Maps"
+    },
+    {
+      "fullName": "Claire Bennett",
+      "email": "claire.bennett@oakridge.co",
+      "phone": "+1 (415) 555-0148",
+      "serviceNeeded": "Invisalign Consultation",
+      "message": "Following up on my earlier request — Friday at 9:30 AM works best if Dr. Lin has an opening.",
+      "sourceChannel": "Instagram"
+    }
+  ]
+}

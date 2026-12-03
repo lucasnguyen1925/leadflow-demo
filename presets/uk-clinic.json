@@ -1,0 +1,94 @@
+{
+  "slug": "uk-clinic",
+  "market": "EN",
+  "brandName": "Harley Street Private Clinic",
+  "tagline": "Same-day private GP consultations, health screenings, and specialist referrals in London. Submit your inquiry for instant appointment confirmation.",
+  "industry": "UK Private Medical Clinic",
+  "primaryColor": "#1B4332",
+  "accentColor": "#B45309",
+  "bookingLink": "https://cal.com/uk-private-clinic/gp-consult",
+  "ownerAlertChannel": "Telegram + Front Desk Email",
+  "crmTarget": "Google Sheets + Google Calendar",
+  "responseSlaSeconds": 4,
+  "formFields": [
+    {
+      "name": "fullName",
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Oliver Whitmore"
+    },
+    {
+      "name": "email",
+      "label": "Email address",
+      "type": "email",
+      "required": true,
+      "placeholder": "o.whitmore@example.co.uk"
+    },
+    {
+      "name": "phone",
+      "label": "UK mobile number",
+      "type": "tel",
+      "required": true,
+      "placeholder": "+44 20 7946 0182"
+    },
+    {
+      "name": "serviceNeeded",
+      "label": "Consultation type",
+      "type": "select",
+      "required": true,
+      "options": [
+        "Same-Day Private GP Consultation",
+        "Executive Health Screening",
+        "Specialist Referral Assessment",
+        "Blood Panel & Diagnostics",
+        "Follow-Up Prescription Review"
+      ]
+    },
+    {
+      "name": "sourceChannel",
+      "label": "How did you find us",
+      "type": "select",
+      "required": false,
+      "options": [
+        "Website Form",
+        "Google Search",
+        "GP Referral",
+        "Bupa / AXA Directory"
+      ]
+    },
+    {
+      "name": "message",
+      "label": "Clinical notes, cover (Bupa / AXA / Self-Pay) & preferred times",
+      "type": "textarea",
+      "required": false,
+      "placeholder": "Share symptoms, insurer or self-pay preference, and preferred appointment windows..."
+    }
+  ],
+  "sampleLeads": [
+    {
+      "fullName": "Oliver Whitmore",
+      "email": "o.whitmore@kensington-mail.co.uk",
+      "phone": "+44 20 7946 0182",
+      "serviceNeeded": "Same-Day Private GP Consultation",
+      "message": "Looking to book a same-day private GP consultation tomorrow morning for a persistent cough. Covered with Bupa or happy to self-pay.",
+      "sourceChannel": "Website Form"
+    },
+    {
+      "fullName": "Charlotte Davies",
+      "email": "c.davies@chelsea-advisory.co.uk",
+      "phone": "+44 20 7946 0249",
+      "serviceNeeded": "Executive Health Screening",
+      "message": "Could you share approximate fees and scheduling availability for a comprehensive executive health screening next month?",
+      "sourceChannel": "Google Search"
+    },
+    {
+      "fullName": "Oliver Whitmore",
+      "email": "o.whitmore@kensington-mail.co.uk",
+      "phone": "+44 (0)20 7946 0182",
+      "serviceNeeded": "Same-Day Private GP Consultation",
+      "message": "Following up on my earlier request — 9:30 AM tomorrow works best if Dr. Patel has an opening.",
+      "sourceChannel": "Bupa / AXA Directory"
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LeadFlow — Live Intake &amp; Operations Workbench</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318181B'/%3E%3Cpath d='M10 9v14h12' stroke='%23FAF9F6' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Discreet Top Operator Strip (40px desktop) -->
+  <header class="operator-strip" aria-label="Demo operator controls">
+    <div class="operator-group" role="group" aria-label="Industry presets">
+      <button type="button" class="op-pill is-active" data-preset="clinic" aria-pressed="true">
+        US Dental Clinic
+      </button>
+      <button type="button" class="op-pill" data-preset="uk-clinic" aria-pressed="false">
+        UK Medical Clinic
+      </button>
+      <button type="button" class="op-pill" data-preset="realestate" aria-pressed="false">
+        US Real Estate
+      </button>
+    </div>
+
+    <span class="op-divider" aria-hidden="true"></span>
+
+    <div class="operator-group" role="group" aria-label="Sample lead injectors">
+      <button type="button" class="op-btn" data-fill="0" id="btn-fill-hot">Fill Hot Lead</button>
+      <button type="button" class="op-btn" data-fill="1" id="btn-fill-warm">Fill Warm Lead</button>
+      <button type="button" class="op-btn" data-fill="2" id="btn-fill-dup">Fill Duplicate</button>
+    </div>
+
+    <span class="op-divider" aria-hidden="true"></span>
+
+    <div class="operator-group">
+      <label class="op-toggle" for="toggle-outage">
+        <input type="checkbox" id="toggle-outage" />
+        <span class="op-toggle-track" aria-hidden="true">
+          <span class="op-toggle-thumb"></span>
+        </span>
+        <span class="op-toggle-label">Simulate CRM Outage</span>
+      </label>
+    </div>
+
+    <div class="operator-spacer"></div>
+
+    <div class="operator-group operator-right">
+      <span class="runtime-indicator" id="runtime-indicator" title="Active execution mode">
+        <span class="status-dot dot-neutral" id="runtime-dot" aria-hidden="true"></span>
+        <span id="runtime-label">Checking API</span>
+      </span>
+
+      <span class="op-divider" aria-hidden="true"></span>
+
+      <button type="button" class="op-btn" id="btn-toggle-client-view" title="Switch to clean client presentation mode">
+        Client View
+      </button>
+
+      <button type="button" class="op-btn op-btn-strong" id="btn-open-drawer">
+        <svg class="op-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4.5H13.5M2.5 11.5H13.5M5.5 2.5V6.5M10.5 9.5V13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <span>Customize Brand (5m)</span>
+      </button>
+
+      <button type="button" class="op-btn" id="btn-reset">Reset</button>
+    </div>
+  </header>
+
+  <!-- Clean Single-Row Client View Bar (shown when body.is-client-view is active) -->
+  <div class="client-bar" id="client-bar" hidden>
+    <div class="client-bar-left">
+      <span class="client-bar-dot" aria-hidden="true"></span>
+      <span class="client-bar-label" id="client-bar-label">Interactive Demo</span>
+      <a
+        class="client-sheet-link"
+        id="client-sheet-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+      >
+        <span id="client-sheet-link-text">Sample 27-Col Sheet</span>
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+    <div class="client-bar-actions">
+      <button type="button" class="client-btn client-btn-primary" id="btn-client-sample">
+        Fill Sample Inquiry
+      </button>
+      <button type="button" class="client-btn" id="btn-show-operator">
+        Operator Tools
+      </button>
+    </div>
+  </div>
+
+  <!-- Split-Stage Main Workspace -->
+  <main class="split-stage">
+    <!-- Left Stage (42%): Authentic Client Intake Surface -->
+    <section class="client-stage" aria-label="Client inquiry page">
+      <div class="form-sheet" id="form-sheet">
+        <div class="brand-header">
+          <div class="brand-title-row">
+            <span class="brand-monogram" id="brand-monogram" aria-hidden="true">H</span>
+            <h1 class="brand-heading" id="brand-name">Harborview Dental Studio</h1>
+          </div>
+          <p class="brand-tagline" id="brand-tagline">
+            Restorative, orthodontic, and preventive care in San Francisco. Submit your inquiry for instant scheduling confirmation.
+          </p>
+        </div>
+
+        <form id="intake-form" class="intake-form" novalidate>
+          <div id="dynamic-fields" class="form-grid"></div>
+
+          <div id="form-error" class="form-alert form-alert-error" role="alert" hidden></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-submit" id="btn-submit">
+              Submit Inquiry
+            </button>
+          </div>
+
+          <div id="form-feedback" class="form-alert form-alert-confirmation" role="status" aria-live="polite" hidden></div>
+        </form>
+
+        <footer class="sheet-footer">
+          <span class="sheet-footer-dot" aria-hidden="true"></span>
+          <span id="sheet-sla-note">Instant calendar confirmation under 4s via cal.com/harborview-dental/consultation</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Right Stage (58%): Swiss Operational Ledger -->
+    <section class="ops-stage" aria-label="Live operational ledger">
+      <div class="ops-header">
+        <div class="ops-title-group">
+          <h2 class="ops-heading" id="ops-heading">Operations Ledger</h2>
+          <span class="ops-meta" id="ops-meta">Google Sheets + Calendar &middot; Telegram &middot; @harborview_frontdesk</span>
+        </div>
+        <div class="ops-header-right">
+          <a
+            class="ops-sheet-link"
+            id="ops-sheet-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            <span id="ops-sheet-link-text">Sample 27-Col Sheet</span>
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <span class="mono-chip" id="ops-sla-chip">SLA &lt;4s</span>
+        </div>
+      </div>
+
+      <p class="sandbox-transparency-note" id="sandbox-transparency-note">
+        Browser sandbox preview &middot; Production syncs directly to your Google Workspace
+      </p>
+
+      <!-- 4-Cell Unified Bordered KPI Strip -->
+      <div class="kpi-bar" role="region" aria-label="Pipeline metrics">
+        <div class="kpi-cell">
+          <span class="kpi-label" id="kpi-label-total">Total Leads</span>
+          <span class="kpi-value mono-num" id="kpi-total">0</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label">
+            <span class="status-dot dot-hot" aria-hidden="true"></span>
+            <span id="kpi-label-hot">Hot Priority</span>
+          </span>
+          <span class="kpi-value mono-num" id="kpi-hot">0</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label">
+            <span class="status-dot dot-synced" aria-hidden="true"></span>
+            <span id="kpi-label-synced">Synced / Retried</span>
+          </span>
+          <span class="kpi-value mono-num" id="kpi-synced-retried">0 / 0</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label">
+            <span class="status-dot dot-neutral" aria-hidden="true"></span>
+            <span id="kpi-label-dup">Duplicates Caught</span>
+          </span>
+          <span class="kpi-value mono-num" id="kpi-duplicates">0</span>
+        </div>
+      </div>
+
+      <!-- Lead Ledger Table Panel -->
+      <div class="ledger-panel">
+        <div class="panel-header">
+          <span class="panel-title" id="panel-title-leads">Captured Leads</span>
+          <span class="panel-count mono-num" id="ledger-count">0 records</span>
+        </div>
+
+        <div class="table-wrap" id="ledger-table-wrap">
+          <table class="ledger-table" id="ledger-table" aria-label="Captured leads table">
+            <thead>
+              <tr>
+                <th scope="col" id="th-lead">Lead</th>
+                <th scope="col" id="th-intent">Intent</th>
+                <th scope="col" id="th-priority">Priority</th>
+                <th scope="col" id="th-status">Status</th>
+                <th scope="col" class="col-right" id="th-latency">Latency</th>
+                <th scope="col" class="col-right" id="th-action">Action</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody"></tbody>
+          </table>
+
+          <div class="empty-state" id="ledger-empty">
+            <p class="empty-title" id="ledger-empty-title">No leads captured for Harborview Dental Studio yet.</p>
+            <p class="empty-copy" id="ledger-empty-copy">
+              Click <strong>Fill Hot Lead</strong> in the top operator strip or submit the client form on the left to observe live 6-step triage, deduplication, and CRM sync.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Lead Inspector Panel (Single Surface, 3 Tabs, Hairline Dividers) -->
+      <div class="inspector-panel" aria-label="Selected lead inspector">
+        <div class="inspector-header" id="inspector-header">
+          <div class="inspector-subject">
+            <span class="inspector-lead-name" id="inspector-lead-name">No lead selected</span>
+            <span class="inspector-lead-id mono-num" id="inspector-lead-id"></span>
+          </div>
+          <div class="inspector-header-actions" id="inspector-header-actions"></div>
+        </div>
+
+        <div class="inspector-tabs" role="tablist" aria-label="Lead inspection views">
+          <button
+            type="button"
+            class="tab-btn is-active"
+            role="tab"
+            id="tab-trace"
+            aria-selected="true"
+            aria-controls="pane-trace"
+            data-tab="trace"
+          >
+            Pipeline Trace (6)
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-email"
+            aria-selected="false"
+            aria-controls="pane-email"
+            data-tab="email"
+          >
+            Client Email
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-alert"
+            aria-selected="false"
+            aria-controls="pane-alert"
+            data-tab="alert"
+          >
+            Owner Alert
+          </button>
+        </div>
+
+        <div class="inspector-body" id="inspector-body">
+          <div class="inspector-empty" id="inspector-empty">
+            Submit an inquiry or select any row in the ledger above to inspect its 6-step pipeline trace, auto-dispatched client email, and owner alert payload.
+          </div>
+
+          <!-- Tab Pane 1: 6-Step Pipeline Trace -->
+          <div class="inspector-pane" id="pane-trace" role="tabpanel" aria-labelledby="tab-trace" hidden>
+            <ol class="step-rail" id="trace-step-rail"></ol>
+            <div class="trace-meta-grid" id="trace-meta-grid"></div>
+            <div class="trace-error-row" id="trace-error-row" hidden></div>
+          </div>
+
+          <!-- Tab Pane 2: Auto-Dispatched Client Email Preview -->
+          <div class="inspector-pane" id="pane-email" role="tabpanel" aria-labelledby="tab-email" hidden>
+            <div class="kv-list" id="email-envelope"></div>
+            <div class="email-body" id="email-body"></div>
+            <div class="email-cta-row" id="email-cta-row"></div>
+          </div>
+
+          <!-- Tab Pane 3: Owner Instant Alert Preview -->
+          <div class="inspector-pane" id="pane-alert" role="tabpanel" aria-labelledby="tab-alert" hidden>
+            <div class="alert-header-row" id="alert-header-row"></div>
+            <div class="kv-list" id="alert-kv-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Polite Async Closing Footer -->
+  <footer class="async-setup-footer" id="async-setup-footer" aria-label="48-hour setup details">
+    <p class="async-setup-copy">
+      Fixed one-time setup: <strong>$150&ndash;$350</strong> &middot; 48h handover &middot; $0/mo SaaS &middot; Async setup (no calls required)
+    </p>
+    <a
+      class="async-setup-btn"
+      id="btn-request-setup"
+      href="mailto:lucasnguyen1925@gmail.com?subject=LeadFlow%2048h%20Setup"
+    >
+      Request 48h Setup
+    </a>
+  </footer>
+
+  <!-- Non-blocking Sample Booking Notice -->
+  <div class="sample-link-toast" id="sample-link-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Slide-Over Brand Customizer Drawer -->
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <aside
+    class="brand-drawer"
+    id="brand-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="drawer-title">Customize Brand</h2>
+      <button type="button" class="drawer-close" id="btn-close-drawer" aria-label="Close brand customizer">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <p class="drawer-intro">
+        Personalize this preset live for a client walkthrough. Changes update the intake surface, tokens, and outbound payloads immediately.
+      </p>
+
+      <div class="drawer-field">
+        <label class="drawer-label" for="custom-brand-name">Brand Name</label>
+        <input type="text" id="custom-brand-name" class="drawer-input" />
+      </div>
+
+      <div class="drawer-field">
+        <label class="drawer-label" for="custom-tagline">Tagline</label>
+        <textarea id="custom-tagline" class="drawer-textarea" rows="3"></textarea>
+      </div>
+
+      <div class="drawer-color-row">
+        <div class="drawer-field">
+          <label class="drawer-label" for="custom-primary-hex">Primary Color</label>
+          <div class="color-input-group">
+            <input type="color" id="custom-primary-picker" class="color-swatch" aria-label="Primary color picker" />
+            <input type="text" id="custom-primary-hex" class="drawer-input mono-num" maxlength="7" />
+          </div>
+        </div>
+
+        <div class="drawer-field">
+          <label class="drawer-label" for="custom-accent-hex">Accent Color</label>
+          <div class="color-input-group">
+            <input type="color" id="custom-accent-picker" class="color-swatch" aria-label="Accent color picker" />
+            <input type="text" id="custom-accent-hex" class="drawer-input mono-num" maxlength="7" />
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-field">
+        <label class="drawer-label" for="custom-booking-link">Booking Link</label>
+        <input type="url" id="custom-booking-link" class="drawer-input mono-num" />
+      </div>
+
+      <div class="drawer-field">
+        <label class="drawer-label" for="custom-crm-target">CRM Target</label>
+        <input type="text" id="custom-crm-target" class="drawer-input" />
+      </div>
+
+      <div class="drawer-field">
+        <label class="drawer-label" for="custom-webhook-url">Live Webhook URL (optional)</label>
+        <input
+          type="url"
+          id="custom-webhook-url"
+          class="drawer-input mono-num"
+          placeholder="https://script.google.com/macros/s/.../exec"
+        />
+        <span class="drawer-help">Leave blank for local demo mode. Provide a real Apps Script / n8n endpoint to POST live JSON on submit.</span>
+      </div>
+
+      <div class="drawer-field">
+        <label class="drawer-label" for="custom-sheet-url">Public Live Google Sheet URL (optional)</label>
+        <input
+          type="url"
+          id="custom-sheet-url"
+          class="drawer-input mono-num"
+          placeholder="https://docs.google.com/spreadsheets/d/..."
+        />
+        <span class="drawer-help">Displays a direct "Sample 27-Col Sheet" link in Client View so prospects can inspect the 27-column schema.</span>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn-secondary" id="btn-restore-defaults">Restore Defaults</button>
+      <button type="button" class="btn-drawer-done" id="btn-drawer-done">Done</button>
+    </div>
+  </aside>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
